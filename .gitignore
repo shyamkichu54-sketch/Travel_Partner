@@ -6,6 +6,7 @@ backend/__pycache__/
 backend/*.pyc
 backend/.pytest_cache/
 backend/apprunner_logs/
+backend/app/static/
 
 # Frontend builds and packages
 frontend/node_modules/

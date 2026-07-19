@@ -23,15 +23,31 @@ app.add_middleware(
 
 app.include_router(api_router, prefix="/api/v1")
 
+import os
+from fastapi.responses import FileResponse
+
 @app.on_event("startup")
 async def init_db():
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
-@app.get("/")
-async def root():
-    return {"message": "Welcome to VoyageAI API"}
-
 @app.get("/health")
 async def health_check():
     return {"status": "healthy"}
+
+# Serve frontend static files
+STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+
+@app.get("/{catchall:path}")
+async def serve_spa(catchall: str):
+    # Check if a specific file exists in the static directory
+    file_path = os.path.join(STATIC_DIR, catchall)
+    if os.path.isfile(file_path):
+        return FileResponse(file_path)
+    
+    # Fallback to index.html for React Router routing
+    index_path = os.path.join(STATIC_DIR, "index.html")
+    if os.path.isfile(index_path):
+        return FileResponse(index_path)
+    
+    return {"message": "Welcome to VoyageAI API (Frontend assets not built)"}

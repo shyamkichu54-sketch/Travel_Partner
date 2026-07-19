@@ -1,6 +1,7 @@
 import { useForm as useRHForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE } from '../config';
 import { Sparkles, MapPin, Calendar, DollarSign, Activity, Navigation2 } from 'lucide-react';
 
 const NewTrip = () => {
@@ -14,7 +15,7 @@ const NewTrip = () => {
         ...data,
         interests: data.interests.split(',').map((i: string) => i.trim())
       };
-      const response = await axios.post('http://localhost:8000/api/v1/trips/', formattedData, {
+      const response = await axios.post(`${API_BASE}/trips/`, formattedData, {
         headers: { Authorization: `Bearer ${token}` }
       });
       navigate(`/itinerary/${response.data.id}`);

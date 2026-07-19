@@ -4,8 +4,7 @@ import { motion } from 'framer-motion';
 import { Plus, Calendar, Compass, Sparkles, Globe, ArrowRight } from 'lucide-react';
 import axios from 'axios';
 import { getWikipediaImage, getStaticImageUrl } from '../utils/imageService';
-
-const API_BASE = 'http://localhost:8000/api/v1';
+import { API_BASE } from '../config';
 
 interface Trip {
   id: number;

@@ -21,8 +21,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getWikipediaImage, getStaticImageUrl } from '../utils/imageService';
-
-const API_BASE = 'http://localhost:8000/api/v1';
+import { API_BASE } from '../config';
 
 // ──────────────────────────────────────────────────────────────────────────────
 // Image resolution: Wikipedia first, then Unsplash Source

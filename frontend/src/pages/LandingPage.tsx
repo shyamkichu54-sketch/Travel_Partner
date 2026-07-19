@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE } from '../config';
 import {
   ArrowRight,
   MapPin,
@@ -220,7 +221,7 @@ const LandingPage = () => {
         country: '',
       };
 
-      const response = await axios.post('http://localhost:8000/api/v1/trips/', tripData, {
+      const response = await axios.post(`${API_BASE}/trips/`, tripData, {
         headers: { Authorization: `Bearer ${token}` },
       });
       navigate(`/itinerary/${response.data.id}`);

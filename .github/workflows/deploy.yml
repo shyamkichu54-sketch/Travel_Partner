@@ -7,9 +7,9 @@ on:
 
 jobs:
   # ─────────────────────────────────────────────────────────────
-  # Job 1: Build & Deploy Frontend (S3 + CloudFront)
+  # Unified Deployment: Build Frontend and deploy as one Backend Container
   # ─────────────────────────────────────────────────────────────
-  deploy-frontend:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -32,31 +32,12 @@ jobs:
           cd frontend
           npm run build
         env:
-          VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }} # Live AWS App Runner Backend URL
+          VITE_API_BASE_URL: "" # Leave empty for relative paths in production
 
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ secrets.AWS_REGION }}
-
-      - name: Deploy static files to S3
+      - name: Copy frontend build to backend static folder
         run: |
-          aws s3 sync frontend/dist/ s3://${{ secrets.AWS_S3_BUCKET_NAME }} --delete
-
-      - name: Invalidate CloudFront Cache
-        run: |
-          aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DIST_ID }} --paths "/*"
-
-  # ─────────────────────────────────────────────────────────────
-  # Job 2: Build & Deploy Backend (ECR + App Runner)
-  # ─────────────────────────────────────────────────────────────
-  deploy-backend:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
+          mkdir -p backend/app/static
+          cp -r frontend/dist/* backend/app/static/
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4

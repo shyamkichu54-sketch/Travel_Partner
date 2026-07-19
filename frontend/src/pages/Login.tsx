@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Mail, Lock, ArrowRight, Compass } from 'lucide-react';
 import axios from 'axios';
+import { API_BASE } from '../config';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -16,7 +17,7 @@ const Login = () => {
       formData.append('username', email);
       formData.append('password', password);
       
-      const response = await axios.post('http://localhost:8000/api/v1/auth/login', formData);
+      const response = await axios.post(`${API_BASE}/auth/login`, formData);
       localStorage.setItem('token', response.data.access_token);
       navigate('/dashboard');
     } catch (error) {
