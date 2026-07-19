@@ -1,0 +1,23 @@
+# Backend env, database and env files
+backend/.env
+backend/venv/
+backend/voyageai.db
+backend/__pycache__/
+backend/*.pyc
+backend/.pytest_cache/
+backend/apprunner_logs/
+
+# Frontend builds and packages
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

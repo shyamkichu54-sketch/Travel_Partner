@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #111111;
+  --color-secondary: #333333;
+  --color-accent: #007AFF;
+  --font-sans: 'Inter', sans-serif;
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-slide-up: slideUp 0.5s ease-out;
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+body {
+  @apply bg-zinc-50 text-zinc-900 antialiased;
+}
+
+.glass {
+  @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-lg;
+}
+.glass-dark {
+  @apply bg-zinc-900/70 backdrop-blur-md border border-zinc-700/50 shadow-xl text-white;
+}
+.btn-primary {
+  @apply px-6 py-3 bg-zinc-900 text-white rounded-xl font-medium transition-all hover:bg-zinc-800 hover:scale-105 active:scale-95 flex items-center justify-center gap-2;
+}
+.btn-outline {
+  @apply px-6 py-3 border border-zinc-200 bg-white/50 backdrop-blur-sm text-zinc-900 rounded-xl font-medium transition-all hover:bg-zinc-100 hover:scale-105 active:scale-95 flex items-center justify-center gap-2;
+}
